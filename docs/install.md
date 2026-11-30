@@ -112,17 +112,29 @@ cmake -S . -B build -DCMAKE_TOOLCHAIN_FILE="$VCPKG_ROOT/scripts/buildsystems/vcp
 cmake --build build
 ctest --test-dir build --output-on-failure
 sudo cmake --install build   # /usr/local/sbin/swarm-routingd
-swarm-routingd --version     # swarm-routingd 0.0.0 (swarm-core 2.1.0)
+swarm-routingd --version     # swarm-routingd 0.0.0 (swarm-core 2.2.0)
 ```
 
-`make test` does the same, reading `$VCPKG_ROOT`. Without vcpkg, point
-`CMAKE_PREFIX_PATH` at an installed swarm-core package instead.
+`make test` does the same, reading `$VCPKG_ROOT`; `make dist` builds and
+tests the release tarball (`dist/swarm-routingd-<VERSION>.tar.gz`). Without
+vcpkg, point `CMAKE_PREFIX_PATH` at an installed swarm-core package instead.
 
 ## Running it
 
-Not yet: the daemon is planned under epic #3. It will run as an unprivileged
-user with `CAP_NET_ADMIN` only, never as root
-([threat model](threat-model.md)).
+Only the skeleton runs today, and it routes nothing:
+
+```bash
+swarm-routingd --version   # swarm-routingd 0.0.0 (swarm-core 2.2.0)
+swarm-routingd --help      # usage: swarm-routingd [--version | --help]
+```
+
+`--version` and `--help` exit 0, a bad option exits 2, and no option exits 1
+(the daemon itself is not built yet). The daemon proper (interface,
+protocol and config options, the reactor) is planned under epic #3 and is not
+available. It will run as an unprivileged user with `CAP_NET_ADMIN` only,
+never as root ([threat model](threat-model.md)). No simulator applies to the
+install: the daemon is a plain Linux program, and CORE/EMANE and Shadow will
+run the binary unmodified.
 
 ## Known simulator bugs
 
