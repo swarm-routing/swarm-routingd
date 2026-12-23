@@ -48,7 +48,7 @@ jobs:
       # swarm-core from its vcpkg port (#31, swarm-routing/.github#489): the tool at
       # the org's pinned commit; sets VCPKG_ROOT, which `make test` reads.
       - name: vcpkg
-        uses: swarm-routing/.github/.github/actions/setup-vcpkg@a7f7daa208abd98ad089726a3713ccd6b99a3ddf # main@2026-12-23
+        uses: swarm-routing/.github/.github/actions/setup-vcpkg@c592e08befccbee51dea8d0f434ea5eba4d9d3a8 # main@2026-12-23
         timeout-minutes: 8
         with:
           # one small port; the NuGet cache's mono install costs more than it saves
