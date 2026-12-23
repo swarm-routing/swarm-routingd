@@ -27,7 +27,7 @@ jobs:
       contents: read
       issues: write
       security-events: read
-    uses: swarm-routing/.github/.github/workflows/reusable-security-autofix.yml@aa1b88fc15d7b725ee643c3333b1757bdb51743c # main@2026-12-16
+    uses: swarm-routing/.github/.github/workflows/reusable-security-autofix.yml@f3d3a356bad9b38710cea6d5d6885c5cf4d25d2b # main@2026-12-23
     secrets:
       anthropic-api-key: ${{ secrets.ANTHROPIC_API_KEY }}
       bot-app-id: ${{ secrets.BOT_APP_ID }}
