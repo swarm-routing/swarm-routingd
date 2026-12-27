@@ -5,7 +5,7 @@ name: swarm-core
 # `swarm-core / pin` (swarm-routing/.github#958): swarm-core.lock, the
 # vcpkg.json override and the vcpkg-configuration.json registry baseline name
 # one swarm-core release, and the lock verifies against it (AGENTS.md
-# "Dependencies"). Not org-managed: the caller of
+# "How this repository gets swarm-core"). Not org-managed: the caller of
 # swarm-routing/.github reusable-swarm-core-pin.yml. Runs on every PR (no
 # `paths:` filter), so it can be a required check.
 on:

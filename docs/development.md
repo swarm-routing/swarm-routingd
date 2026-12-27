@@ -24,7 +24,8 @@ No submodules or sibling checkouts are needed.
 ## Dependencies
 
 swarm-core, through vcpkg in manifest mode (`vcpkg.json`,
-`vcpkg-configuration.json`, `swarm-core.lock`; AGENTS.md "Dependencies").
+`vcpkg-configuration.json`, `swarm-core.lock`; AGENTS.md "How this repository
+gets swarm-core").
 Set up vcpkg once ([install.md](install.md) "Through vcpkg") and export
 `VCPKG_ROOT`; `make build`/`test`/`dist` pass its toolchain to CMake, and the
 first configure installs swarm-core into `build/vcpkg_installed`. `make check` fetches swarm-routing/.github's tooling into
