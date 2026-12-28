@@ -29,7 +29,7 @@ build: ## build what this repo ships
 	cmake -S . -B build $(CMAKE_ARGS) && cmake --build build -j
 
 test: ## the fast tests CI runs on every PR
-	cmake -S . -B build $(CMAKE_ARGS) && cmake --build build -j && ctest --test-dir build --output-on-failure
+	cmake -S . -B build $(CMAKE_ARGS) && cmake --build build -j && ctest --test-dir build --output-on-failure --no-tests=error
 
 lint: ## static checks, no changes
 	git ls-files "*.h" "*.cc" "*.cpp" "*.hpp" | xargs -r clang-format --dry-run --Werror
@@ -60,7 +60,7 @@ dist: ## the release asset: dist/swarm-routingd-<VERSION>.tar.gz, the source of 
 	mkdir -p dist
 	git archive --format=tar.gz --prefix=swarm-routingd-$(DIST_VERSION)/ -o dist/swarm-routingd-$(DIST_VERSION).tar.gz HEAD
 	tar -xzf dist/swarm-routingd-$(DIST_VERSION).tar.gz -C dist
-	cmake -S dist/swarm-routingd-$(DIST_VERSION) -B dist/build $(CMAKE_ARGS) && cmake --build dist/build -j && ctest --test-dir dist/build --output-on-failure
+	cmake -S dist/swarm-routingd-$(DIST_VERSION) -B dist/build $(CMAKE_ARGS) && cmake --build dist/build -j && ctest --test-dir dist/build --output-on-failure --no-tests=error
 	rm -rf dist/build dist/swarm-routingd-$(DIST_VERSION)
 
 # org-sync:begin org-tools
