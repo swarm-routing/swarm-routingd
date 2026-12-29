@@ -45,7 +45,7 @@ shell: ## an interactive shell in the dev image with this repo at /src
 	docker run --rm -it -v "$(CURDIR):/src" -w /src $(if $(PLATFORM),--platform $(PLATFORM)) $(NS3_IMAGE) bash
 
 headers: org-tools ## licence headers (org rule 1): the Go gate CI runs, in docker or built with go
-	"$(ORG_DIR)/tools/checks/check-headers.sh" --dual 'src/ test/' --core core/ .
+	"$(ORG_DIR)/tools/checks/check-headers.sh" --dual src/ --dual test/ --core core/ .
 
 check: lint test headers org-sync-check ## everything CI gates on
 
